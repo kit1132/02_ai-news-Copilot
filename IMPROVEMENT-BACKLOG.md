@@ -16,16 +16,18 @@
 ## 提案中
 
 ### B-086: Message Center の rss.xml にキャッシュ回避のクエリを付け、観測した先頭の MC 番号と公開時刻を残す
-- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-04 / 回数: 2
+- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-05 / 回数: 3
 - 対象: `.claude/rules/sites/daily-sources.md`「M365 Message Center Archive」の取得方法と備考
 - 変更内容: (1) 取得方法を「`https://mc.merill.net/rss.xml?x=<当日MMDD>` を `curl --compressed` で取得 → WebFetch → WebSearch」に書き換える。(2) 備考に「新着の判定は前回記録した先頭 MC の公開時刻より新しい `pubDate` を全件拾う。『新規なし』と記録するときは、観測した先頭の MC 番号と `pubDate` を残す。先頭の `pubDate` が巡回時刻より半日以上古いときはキャッシュを疑い、クエリを変えて取り直す」と足す（B-077 と同じ型）
+- 実例（2026-12-05）: UTC 12/4 21:06 に `rss.xml?x=1205` を取得すると `lastBuildDate` は 12/4 00:49Z、先頭は MC1537656 だった。2日続けて巡回時刻より約20時間前で止まっており、アーカイブ側の更新間隔とみられる。前日の先頭 MC1577303（12/3 00:41Z）以降の新規・更新10件を全件読み、MC1578590・MC1578587・MC1480873（更新）・MC1538999（更新）を掲載した
 - 実例（2026-12-04）: UTC 12/3 21:05 に `rss.xml?x=1204` を取得すると `lastBuildDate` は 12/3 00:41Z、先頭は MC1577303 だった。トップページ（`mc.merill.net/`）の先頭も同じで、クエリ付きでも約20時間前より新しい通知は見えない。キャッシュではなくアーカイブ側の更新間隔の可能性があり、先頭 MC と `pubDate` の記録で翌日の取りこぼしを補う運用が必要である
 - 実例（2026-12-03）: 12/2 の状態ファイルは「rss.xml の最新は MC1574674（12/1 02:39Z）」と記録したが、巡回は UTC 12/1 21時台だった。12/3 の取得では 12/1 12:33Z〜22:26Z の通知（MC1575196・MC1575232・MC1575771・MC1575863 ほか）が並び、うち MC1575771（環境の非アクティブ削除・1/31 期限）はハイライト相当だった。前日の巡回時点で公開済みの通知を約1日遅れで掲載した
 - 根拠: 先頭の `pubDate` と巡回時刻のずれ（約19時間）を誰も検査していなかった。`www.microsoft.com` のブログ RSS では B-077 で同じ取りこぼしを手当て済みだが、Message Center には同じ規定が無い
 
 ### B-085: 追跡中の Learn ページの本文を保存し、`ms.date` 据え置きの再ビルドでも差分を特定できるようにする
-- 状態: 提案中 / 初出: 2026-11-28 / 最終確認: 2026-12-04 / 回数: 3
+- 状態: 提案中 / 初出: 2026-11-28 / 最終確認: 2026-12-05 / 回数: 4
 - 対象: `.claude/rules/sites/daily-sources.md`「Copilot Studio ライセンス・課金」と「Copilot Cowork（What's New・モデル・管理者統制）」の備考
+- 実例（2026-12-05）: 課金レート表 `requirements-messages-management` が 12/4 01:04Z に `c27bcdc4` へ改訂されたが `ms.date` は 11/24 のまま。消費レート・125% のエンフォースメント・推論モデルの計算例（141 / 461 Credits）は記録と同じで、差分を特定できなかった。Microsoft Copilot ハーネスのモデル表（`df24639b`）も同時刻に改訂され、Mistral Medium 3.5 の退役欄への移動以外は特定できない
 - 実例（2026-12-04）: `authoring-select-agent-model` が 12/3 01:02Z に `c6619e9c` → `09b226e9`（`ms.date` 12/2）へ改訂された。GPT Chat Latest の月表記と 12/23 の退役行は新しいと判断できたが、GPT-6 Luna（Quick response / Think deeper）の標準ハーネス行が今回加わったのか前回からあったのかは、前回の本文が無く特定できなかった
 - 実例（2026-12-03）: `cowork-local-browser` と `cowork-admin-governance` が 12/2 01:04Z に `acf896d8` へ改訂されたが `ms.date` は 10/22 / 11/17 のまま。今回は What's New の December 節と新設ページへのリンクから中身を推定できたが、前回の本文が無いため本文の差分そのものは特定できなかった
 - 変更内容: 備考に次を足す。「`git_commit_id` が動いた日は、`<main>` の本文テキストを `state/learn-pages/<パスを_で連結>.txt` に保存してコミットし、前回の保存分と diff を取る。`ms.date` が動かない改訂でも diff で差分の有無と中身を判定する」
@@ -34,7 +36,7 @@
 - 根拠: 状態ファイルは `git_commit_id` と一部の数値しか残しておらず、`ms.date` 据え置きの改訂が実質的な変更か再ビルドかを判定できない。B-082（目次のリンク一覧の保存）は目次単位で、ページ本文は対象外
 
 ### B-084: Web 検索の統制ページ `manage-public-web-access` が `copilot/plan/` 配下へ恒久リダイレクトしている
-- 状態: 提案中 / 初出: 2026-11-05 / 最終確認: 2026-12-03 / 回数: 22
+- 状態: 提案中 / 初出: 2026-11-05 / 最終確認: 2026-12-05 / 回数: 23
 - 対象: `.last-check-state.md`「Copilot の Web 検索統制と製品名（週1回の Learn 文書突合で追う）」節の追跡 URL と、`.last-check-state.md`「Web グラウンディングのドメイン除外（撤回・継続監視）」節の備考の URL
 - 変更内容: 追跡 URL を `https://learn.microsoft.com/en-us/microsoft-365/copilot/manage-public-web-access` から `https://learn.microsoft.com/en-us/copilot/plan/manage-public-web-access` に差し替え、`fetch-flow.md`「404 を検出したときの扱い」の「新しく記録する追跡ページは完全 URL で書く」に従って完全 URL で記録する。B-080（Cowork の `copilot/cowork/` への移設）と同じ `microsoft-365/copilot/` → `copilot/` の移設なので、週次突合（B-074）の目次に `copilot/plan/` 配下が載っているかを次回の突合（11/9）で確かめ、載っていれば `daily-sources.md`「Learn 文書の週次突合」の目次 URL に加える
 - 実例（2026-11-09・週次突合）: `daily-sources.md`「Learn 文書の週次突合」に登録された目次 `https://learn.microsoft.com/en-us/microsoft-365/copilot/toc.json` は HTTP 404 を返した（301 ではなく転送先が示されない）。同じ docset の目次は `https://learn.microsoft.com/en-us/copilot/toc.json`（「Microsoft Copilot Hub」・137リンク・`copilot/plan/` 配下23本と `manage-public-web-access` を含む）にある。目次 URL もこちらへ差し替える。`microsoft-365/copilot/release-notes` と `extensibility/` は旧パスのまま 200 で、目次からも旧パスでリンクされている
@@ -60,14 +62,14 @@
 - 根拠: 2026-11-02 の突合で M365 Copilot の toc.json は 138 リンクで、10/26 の記録（163）から25減っていたが、前回の一覧が残っていないため、どのページが目次から外れたかを特定できなかった。手順①の「前回からの増減（新設・削除）を先に特定する」は、一覧を保存しない限り実行できない。また目次には `/en-us/` 付きと無しの同じページが混在しており（11/2 は642件中1件が重複）、正規化しないと件数がぶれる
 
 ### B-081: Copilot Studio の GitHub Copilot ハーネスが Microsoft Copilot ハーネスに改名された
-- 状態: 提案中 / 初出: 2026-10-29 / 最終確認: 2026-12-03 / 回数: 33
+- 状態: 提案中 / 初出: 2026-10-29 / 最終確認: 2026-12-05 / 回数: 34
 - 実例（2026-11-13）: 登録 URL `power-platform/admin/manage-usage-github-copilot-harness` が HTTP 301 で `manage-usage-microsoft-copilot-harness`（`f841ebc7`・題名「Manage costs for agents powered by the Microsoft Copilot harness」）へ転送されるようになった。Copilot Studio docset は 11/12 19:07Z の一括改訂（`1e58d09d`）で、追跡中の11ページから「GitHub Copilot harness」の表記が消えた。本提案の (1)(2) に加え、URL 欄の差し替え先は `manage-usage-microsoft-copilot-harness` とする
 - 対象: `.claude/rules/sites/daily-sources.md`「Copilot Studio ライセンス・課金」の URL 欄（`manage-usage-github-copilot-harness` の注記「GitHub Copilot ハーネスの課金統制」）と、「Copilot Studio モデル可用性一覧」の「URL（GitHub Copilot ハーネス）」
 - 変更内容: (1) 両節の「GitHub Copilot ハーネス」を「Microsoft Copilot ハーネス（旧 GitHub Copilot ハーネス、2026-10-28 改名）」に書き換える。(2) 「Copilot Studio ライセンス・課金」の備考に、`manage-usage-github-copilot-harness` など旧名を含む URL は改名で 301 / 404 になりうるため、その場合は `fetch-flow.md` の恒久リダイレクト・404 の手順で差し替える、と1文足す
 - 根拠: Copilot ブログ（2026-10-28）が改名を告知し、製品の表記は今後数週間で切り替わるとしている。Roadmap 576272 の題名は 10/28 20:19Z に新名へ変わった。一方 Learn は 10/29 時点で `agents-experience/overview` の題名・`manage-usage-github-copilot-harness` の URL とも旧名のままで、今後の改訂で URL が変わる可能性がある
 
 ### B-080: Copilot Cowork の Learn ページが `copilot/cowork/` 配下へ恒久リダイレクトしている
-- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-03 / 回数: 35
+- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-05 / 回数: 36
 - 対象: `.claude/rules/sites/daily-sources.md`「Copilot Cowork（What's New・モデル・管理者統制）」の URL 6本、同「Learn 文書の週次突合」の目次 URL と備考「（`cowork/` を含む）」
 - 実例（2026-12-03）: 新設の管理ページ `cowork-manage-local-browser` は `copilot/cowork/` 配下にしか存在しない。旧パス `microsoft-365/copilot/cowork/` の登録6本からは辿れても、URL 欄に新ページを足すときは新パスで書く必要がある
 - 変更内容: (1) URL 6本を `https://learn.microsoft.com/en-us/copilot/cowork/<ページ名>` に差し替える。(2) 週次突合の目次に `https://learn.microsoft.com/en-us/copilot/cowork/toc.json`（2026-10-27 時点 26リンク）を3本目として加え、M365 Copilot の toc.json の備考から「`cowork/` を含む」を削る
