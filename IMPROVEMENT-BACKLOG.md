@@ -16,7 +16,8 @@
 ## 提案中
 
 ### B-086: Message Center の rss.xml にキャッシュ回避のクエリを付け、観測した先頭の MC 番号と公開時刻を残す
-- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-08 / 回数: 6
+- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-09 / 回数: 7
+- 実例（2026-12-09）: UTC 12/8 21時台に `rss.xml?x=1209` を取得すると `lastBuildDate` は 12/8 00:46Z、先頭は MC1449180 だった。前日の先頭 MC1582730（12/7 14:51Z）以降の新着・更新は15件で、うち MC1583195（Cowork の外部メール統制・ハイライト1）は 12/7 22:57Z の公開。前日の巡回（UTC 12/7 21時台）の時点では RSS に現れていなかった
 - 対象: `.claude/rules/sites/daily-sources.md`「M365 Message Center Archive」の取得方法と備考
 - 実例（2026-12-08）: UTC 12/7 21時台に `rss.xml?x=1208` を取得すると `lastBuildDate` は 12/7 14:51Z、先頭は MC1582730（Power Platform の計画メンテナンス）で、前日の先頭 MC1470884（12/5 00:22Z）以降の新着は MC1582700（Test Studio の提供終了・ハイライト1）と MC1582730 の2件だった。今回も巡回時刻より約7時間前で止まっている
 - 実例（2026-12-07）: UTC 12/6 21時台に `rss.xml?x=1207` を取得すると `lastBuildDate` は 12/5 00:22Z、先頭は前日と同じ MC1470884 だった（週末）。トップページも同じ先頭で、新着なしと記録した
@@ -76,7 +77,7 @@
 - 根拠: Copilot ブログ（2026-10-28）が改名を告知し、製品の表記は今後数週間で切り替わるとしている。Roadmap 576272 の題名は 10/28 20:19Z に新名へ変わった。一方 Learn は 10/29 時点で `agents-experience/overview` の題名・`manage-usage-github-copilot-harness` の URL とも旧名のままで、今後の改訂で URL が変わる可能性がある
 
 ### B-080: Copilot Cowork の Learn ページが `copilot/cowork/` 配下へ恒久リダイレクトしている
-- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-08 / 回数: 39
+- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-09 / 回数: 40
 - 対象: `.claude/rules/sites/daily-sources.md`「Copilot Cowork（What's New・モデル・管理者統制）」の URL 6本、同「Learn 文書の週次突合」の目次 URL と備考「（`cowork/` を含む）」
 - 実例（2026-12-03）: 新設の管理ページ `cowork-manage-local-browser` は `copilot/cowork/` 配下にしか存在しない。旧パス `microsoft-365/copilot/cowork/` の登録6本からは辿れても、URL 欄に新ページを足すときは新パスで書く必要がある
 - 変更内容: (1) URL 6本を `https://learn.microsoft.com/en-us/copilot/cowork/<ページ名>` に差し替える。(2) 週次突合の目次に `https://learn.microsoft.com/en-us/copilot/cowork/toc.json`（2026-10-27 時点 26リンク）を3本目として加え、M365 Copilot の toc.json の備考から「`cowork/` を含む」を削る
