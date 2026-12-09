@@ -16,7 +16,8 @@
 ## 提案中
 
 ### B-086: Message Center の rss.xml にキャッシュ回避のクエリを付け、観測した先頭の MC 番号と公開時刻を残す
-- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-09 / 回数: 7
+- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-10 / 回数: 8
+- 実例（2026-12-10）: UTC 12/9 21時台に `rss.xml?x=1210` を取得すると `lastBuildDate` は 12/9 02:11Z、先頭は MC1584763 だった。前日記録の先頭 MC1449180 は 12/8 17:36Z の更新として並び直しており、12/8 17:19Z〜12/9 02:11Z の新着・更新（MC1584660 の Copilot Credits 課金・ハイライト1、MC1584662、MC1532253 ほか）は前日の巡回に載っていなかった
 - 実例（2026-12-09）: UTC 12/8 21時台に `rss.xml?x=1209` を取得すると `lastBuildDate` は 12/8 00:46Z、先頭は MC1449180 だった。前日の先頭 MC1582730（12/7 14:51Z）以降の新着・更新は15件で、うち MC1583195（Cowork の外部メール統制・ハイライト1）は 12/7 22:57Z の公開。前日の巡回（UTC 12/7 21時台）の時点では RSS に現れていなかった
 - 対象: `.claude/rules/sites/daily-sources.md`「M365 Message Center Archive」の取得方法と備考
 - 実例（2026-12-08）: UTC 12/7 21時台に `rss.xml?x=1208` を取得すると `lastBuildDate` は 12/7 14:51Z、先頭は MC1582730（Power Platform の計画メンテナンス）で、前日の先頭 MC1470884（12/5 00:22Z）以降の新着は MC1582700（Test Studio の提供終了・ハイライト1）と MC1582730 の2件だった。今回も巡回時刻より約7時間前で止まっている
@@ -29,7 +30,8 @@
 - 根拠: 先頭の `pubDate` と巡回時刻のずれ（約19時間）を誰も検査していなかった。`www.microsoft.com` のブログ RSS では B-077 で同じ取りこぼしを手当て済みだが、Message Center には同じ規定が無い
 
 ### B-085: 追跡中の Learn ページの本文を保存し、`ms.date` 据え置きの再ビルドでも差分を特定できるようにする
-- 状態: 提案中 / 初出: 2026-11-28 / 最終確認: 2026-12-08 / 回数: 7
+- 状態: 提案中 / 初出: 2026-11-28 / 最終確認: 2026-12-10 / 回数: 8
+- 実例（2026-12-10）: `authoring-select-agent-model` が 12/9 01:04Z に `e2231885` → `973692f4`（`ms.date` 12/8）、`cowork-models` が 12/9 01:07Z に `955b04ba` → `0565e150`（`ms.date` 11/6 のまま）へ改訂された。既定・退役表・ピッカーは前回の記録と同じで、どちらも差分を特定できなかった
 - 対象: `.claude/rules/sites/daily-sources.md`「Copilot Studio ライセンス・課金」と「Copilot Cowork（What's New・モデル・管理者統制）」の備考
 - 実例（2026-12-08）: `copilot/cowork/cowork-models` が 12/7 19:07Z に `80197bc3` → `955b04ba` へ改訂されたが `ms.date` は 11/6 のまま。ピッカー（Auto＋6モデル）は 11/27 の記録と同じだった。本文の「Auto adjust effort」トグルの説明、Auto が初回メッセージで型を判定する説明、一部地域と予約タスクで Auto が既定モデルを使う注記はいずれも本ダイジェストに掲載歴がないが、今回加わったのかは前回の本文が無く特定できなかった
 - 実例（2026-12-07）: 週次突合で `agents-experience/computer-use-overview` ほか computer use 4本（12/5 01:03Z `70014721`）と `usage-based-billing-overview-copilot-credits`（12/3 21:34Z `8db81812`）の改訂を検知した。後者は対象サービス一覧に Copilot Agents with Work IQ と Sales Development agent が載るが、今回加わったのかを前回の本文が無く特定できず「観測」で掲載した
@@ -77,7 +79,8 @@
 - 根拠: Copilot ブログ（2026-10-28）が改名を告知し、製品の表記は今後数週間で切り替わるとしている。Roadmap 576272 の題名は 10/28 20:19Z に新名へ変わった。一方 Learn は 10/29 時点で `agents-experience/overview` の題名・`manage-usage-github-copilot-harness` の URL とも旧名のままで、今後の改訂で URL が変わる可能性がある
 
 ### B-080: Copilot Cowork の Learn ページが `copilot/cowork/` 配下へ恒久リダイレクトしている
-- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-09 / 回数: 40
+- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-10 / 回数: 41
+- 実例（2026-12-10）: `microsoft-365/copilot/cowork/cowork-manage-local-browser` は 301 ではなく HTTP 404 を返し、`copilot/cowork/cowork-manage-local-browser`（`e9177f54`）だけが 200 だった。新設ページは旧パスからの転送を持たない
 - 対象: `.claude/rules/sites/daily-sources.md`「Copilot Cowork（What's New・モデル・管理者統制）」の URL 6本、同「Learn 文書の週次突合」の目次 URL と備考「（`cowork/` を含む）」
 - 実例（2026-12-03）: 新設の管理ページ `cowork-manage-local-browser` は `copilot/cowork/` 配下にしか存在しない。旧パス `microsoft-365/copilot/cowork/` の登録6本からは辿れても、URL 欄に新ページを足すときは新パスで書く必要がある
 - 変更内容: (1) URL 6本を `https://learn.microsoft.com/en-us/copilot/cowork/<ページ名>` に差し替える。(2) 週次突合の目次に `https://learn.microsoft.com/en-us/copilot/cowork/toc.json`（2026-10-27 時点 26リンク）を3本目として加え、M365 Copilot の toc.json の備考から「`cowork/` を含む」を削る
@@ -91,7 +94,7 @@
 - www.microsoft.com/en-us/power-platform/blog/: WebFetch が 200 を返すが記事一覧が不完全（4/27 までしか表示されず、既知の 6/11 月次記事も欠落。403 ではないため従来のフォールバック条件に非該当）（初出 2026-07-02 / 最終確認 2026-09-21）→ 回避策: WebSearch 併用で新着有無を照合。⚠️ **2026-08-08 に、子カテゴリ（`power-automate` は 4/8、`power-apps` は 5/13 が最新）も同様に不完全であることを確認した。**8/6 公開の月次記事はどの WebFetch 経路にも現れず、WebSearch でしか検知できない（提案は B-028）
 - m365admin.handsontek.net / mwpro.co.uk（Message Center を扱う二次ブログ2本）: `EGRESS_BLOCKED`（ゲートウェイ拒否。初出 2026-08-17 / 最終確認 2026-09-21 ※2026-09-10 に MC1469329 の本文取得で再確認。WebFetch も `EGRESS_BLOCKED`）→ 回避策: なし（WebSearch の索引スニペットのみ）。⚠️ **`mc.merill.net` が 2026-08-08 以降ゲートウェイ拒否のため、この2本が Message Center 本文の実質的な代替経路だったが、同じ拒否で塞がった。**その結果、MC にしか存在しない項目は **MC 番号と要旨だけが検索スニペットから読める状態**になり、本文の一次確認ができない。2026-08-17 の MC1454393（Copilot Tuning の 8/20 停止・未完了の調整実行は破棄）がこの状態で検知された初の**不可逆な期限を含む**事例である（提案は B-036）。ゲートウェイ拒否のホストはこれで9本目・10本目になった
 - pupuweb.com（Message Center を扱う二次ブログ）: `EGRESS_BLOCKED`（ゲートウェイ拒否。初出 2026-08-22 / 最終確認 2026-10-06）→ 回避策: なし（WebSearch の索引スニペットのみ）。⚠️ **`mc.merill.net` に続き `m365admin.handsontek.net` / `mwpro.co.uk` も塞がれた後、MC 本文の代替として索引に出た3本目のホストだが、同じゲートウェイ拒否だった。**2026-08-22 の MC1458470（Outlook）/ MC1458472（Teams）はこの状態で検知され、**9月に既定で有効になる UI 変更を MC 番号と要旨だけで掲載する**ことになった。ゲートウェイ拒否のホストはこれで11本目（提案は B-036）
-- pnp.github.io: `EGRESS_BLOCKED`（ゲートウェイ拒否。初出 2026-08-16 / 最終確認 2026-10-09）→ 回避策: WebSearch（`daily-sources.md` の当該ソースは元から取得方法が WebSearch のため、週次確認の運用そのものは継続できる）。**オリジンの応答ではなく実行環境のネットワーク egress プロキシによる拒否のため、サイト側が復旧しても解消しない**（B-025 の判定順序参照）。ゲートウェイ拒否のホストはこれで7本目。⚠️ **Weekly Agenda の本文（セッション名・登壇者・録画リンク）は一次取得できず、WebSearch のインデックスに出る見出しだけが手がかりになる**
+- pnp.github.io: `EGRESS_BLOCKED`（ゲートウェイ拒否。初出 2026-08-16 / 最終確認 2026-10-09）→ 回避策: WebSearch（`daily-sources.md` の当該ソースは元から取得方法が WebSearch のため、週次確認の運用そのものは継続できる）。**オリジンの応答ではなく実行環境のネットワーク egress プロキシによる拒否のため、サイト側が復旧しても解消しない**（B-025 の判定順序参照）。ゲートウェイ拒否のホストはこれで7本目。⚠️ **Weekly Agenda の本文（セッション名・登壇者・録画リンク）は一次取得できず、WebSearch のインデックスに出る見出しだけが手がかりになる** → 復旧（2026-12-10。`curl` でトップページが HTTP 200・本文あり）
 - www.microsoft.com（M365 Roadmap / M365 Blog RSS / Copilot Studio Blog RSS の3 URL）**および learn.microsoft.com（2026-08-13 追加）**: WebFetch が HTTP 503（初出 2026-08-11 / 最終確認 2026-08-16）→ 回避策: URL 末尾のスラッシュを変えて WebFetch を再試行（3本とも成功）。**2026-08-13 は `learn.microsoft.com` 配下の4 URL（released-versions/copilotstudio / partner-center/announcements/2026-august / release-plan の power-automate・power-apps planned-features）が同時に 503 を返した。**同一セッションの `curl` は 200、Microsoft Learn MCP でも本文を取得でき、数分後の WebFetch 再試行（`important-changes-coming`）は 200 に戻った。**ホストをまたいで再発する類型であり、`www.microsoft.com` 固有ではない。** `learn.microsoft.com` については Learn MCP が確実な回避策になる。⚠️ **同一セッションの `curl` は3 URL とも 200 を返しており、オリジンの障害でもゲートウェイ拒否でもない。**`fetch-flow.md`「403 を記録する前の判定順序」の切り分け（ゲートウェイ拒否 = exit 56 / オリジン403 = HTTP 403）のどちらにも当たらず、**WebFetch 層の一時的な失敗**という第3の類型である。同一 URL は15分キャッシュされるため、再試行時は URL を変形する必要がある
 - Microsoft Release Communications (MRC) MCP サーバー: **セッションに載らない場合がある**（初出 2026-08-23 / 最終確認 2026-08-23）→ 回避策: `https://www.microsoft.com/releasecommunications/api/v2/m365` を `curl` で直接叩く（OData の `$filter` を受け付け、MCP と同じ粒度の JSON が返る。2026-08-23 に HTTP 200 で疎通確認）。⚠️ **オリジンの障害でもゲートウェイ拒否でもなく、セッションに与えられる MCP サーバーの構成差**であるため、復旧チェックの対象ではない。恒久対応は `daily-sources.md` の取得方法へ API 直接照会を明記すること（**B-043**）
 
