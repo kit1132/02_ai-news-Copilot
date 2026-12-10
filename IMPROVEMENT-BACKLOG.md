@@ -15,8 +15,15 @@
 
 ## 提案中
 
+### B-087: M365 Copilot Release Notes の URL が `copilot/improve/release-notes` へ恒久リダイレクトしている
+- 状態: 提案中 / 初出: 2026-12-11 / 最終確認: 2026-12-11 / 回数: 1
+- 対象: `.claude/rules/sites/daily-sources.md`「Microsoft 365 Copilot Release Notes」の URL 欄と備考
+- 変更内容: URL を `https://learn.microsoft.com/en-us/copilot/improve/release-notes` に差し替え、備考の転送の説明（B-049）を「旧 `copilot/microsoft-365/release-notes` → `microsoft-365/copilot/release-notes` → `copilot/release-notes` → `copilot/improve/release-notes` と 301 が3段で続く」に書き換える
+- 根拠: 2026-12-11（UTC 12/10 21時台）に `curl` で、登録 URL `microsoft-365/copilot/release-notes` が 301 で `copilot/release-notes` へ、そこから 301 で `copilot/improve/release-notes` へ転送されることを確認した。転送先は 200 で、`git_commit_id` `2f804ec6`・先頭は December 01, 2026 バッチ。本文は変わっておらず、取得障害ではない（`fetch-flow.md`「恒久リダイレクト」）。B-080（Cowork）・B-084（Web 検索統制）と同じ `copilot/` 配下への docset 移設の一部とみられる
+
 ### B-086: Message Center の rss.xml にキャッシュ回避のクエリを付け、観測した先頭の MC 番号と公開時刻を残す
-- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-10 / 回数: 8
+- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-11 / 回数: 9
+- 実例（2026-12-11）: UTC 12/10 21時台に `rss.xml?x=1211` を取得すると `lastBuildDate` は 12/9 23:29Z、先頭は MC1585921 だった。前日記録の先頭 MC1584763（12/9 02:11Z）以降の新着・更新16件のうち、MC1585902（Cowork のブラウザー既定オン・ハイライト1）と MC1505609 の最終日程（ハイライト3）は 12/9 22〜23時台の公開で、前日の巡回（UTC 12/9 21時台）には載っていなかった
 - 実例（2026-12-10）: UTC 12/9 21時台に `rss.xml?x=1210` を取得すると `lastBuildDate` は 12/9 02:11Z、先頭は MC1584763 だった。前日記録の先頭 MC1449180 は 12/8 17:36Z の更新として並び直しており、12/8 17:19Z〜12/9 02:11Z の新着・更新（MC1584660 の Copilot Credits 課金・ハイライト1、MC1584662、MC1532253 ほか）は前日の巡回に載っていなかった
 - 実例（2026-12-09）: UTC 12/8 21時台に `rss.xml?x=1209` を取得すると `lastBuildDate` は 12/8 00:46Z、先頭は MC1449180 だった。前日の先頭 MC1582730（12/7 14:51Z）以降の新着・更新は15件で、うち MC1583195（Cowork の外部メール統制・ハイライト1）は 12/7 22:57Z の公開。前日の巡回（UTC 12/7 21時台）の時点では RSS に現れていなかった
 - 対象: `.claude/rules/sites/daily-sources.md`「M365 Message Center Archive」の取得方法と備考
@@ -30,7 +37,8 @@
 - 根拠: 先頭の `pubDate` と巡回時刻のずれ（約19時間）を誰も検査していなかった。`www.microsoft.com` のブログ RSS では B-077 で同じ取りこぼしを手当て済みだが、Message Center には同じ規定が無い
 
 ### B-085: 追跡中の Learn ページの本文を保存し、`ms.date` 据え置きの再ビルドでも差分を特定できるようにする
-- 状態: 提案中 / 初出: 2026-11-28 / 最終確認: 2026-12-10 / 回数: 8
+- 状態: 提案中 / 初出: 2026-11-28 / 最終確認: 2026-12-11 / 回数: 9
+- 実例（2026-12-11）: `cowork-models` が 12/10 19:11Z に `0565e150` → `5777890a`（`ms.date` 11/6 のまま）、Release Notes が 12/9 21:31Z に `52868b20` → `2f804ec6`（`ms.date` 12/1 のまま）へ再ビルドされた。ピッカーと先頭バッチは前回と同じで、差分は特定できなかった
 - 実例（2026-12-10）: `authoring-select-agent-model` が 12/9 01:04Z に `e2231885` → `973692f4`（`ms.date` 12/8）、`cowork-models` が 12/9 01:07Z に `955b04ba` → `0565e150`（`ms.date` 11/6 のまま）へ改訂された。既定・退役表・ピッカーは前回の記録と同じで、どちらも差分を特定できなかった
 - 対象: `.claude/rules/sites/daily-sources.md`「Copilot Studio ライセンス・課金」と「Copilot Cowork（What's New・モデル・管理者統制）」の備考
 - 実例（2026-12-08）: `copilot/cowork/cowork-models` が 12/7 19:07Z に `80197bc3` → `955b04ba` へ改訂されたが `ms.date` は 11/6 のまま。ピッカー（Auto＋6モデル）は 11/27 の記録と同じだった。本文の「Auto adjust effort」トグルの説明、Auto が初回メッセージで型を判定する説明、一部地域と予約タスクで Auto が既定モデルを使う注記はいずれも本ダイジェストに掲載歴がないが、今回加わったのかは前回の本文が無く特定できなかった
@@ -79,7 +87,8 @@
 - 根拠: Copilot ブログ（2026-10-28）が改名を告知し、製品の表記は今後数週間で切り替わるとしている。Roadmap 576272 の題名は 10/28 20:19Z に新名へ変わった。一方 Learn は 10/29 時点で `agents-experience/overview` の題名・`manage-usage-github-copilot-harness` の URL とも旧名のままで、今後の改訂で URL が変わる可能性がある
 
 ### B-080: Copilot Cowork の Learn ページが `copilot/cowork/` 配下へ恒久リダイレクトしている
-- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-10 / 回数: 41
+- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-11 / 回数: 42
+- 実例（2026-12-11）: `microsoft-365/copilot/cowork/cowork-models` は本日も `copilot/cowork/cowork-models` へ転送された
 - 実例（2026-12-10）: `microsoft-365/copilot/cowork/cowork-manage-local-browser` は 301 ではなく HTTP 404 を返し、`copilot/cowork/cowork-manage-local-browser`（`e9177f54`）だけが 200 だった。新設ページは旧パスからの転送を持たない
 - 対象: `.claude/rules/sites/daily-sources.md`「Copilot Cowork（What's New・モデル・管理者統制）」の URL 6本、同「Learn 文書の週次突合」の目次 URL と備考「（`cowork/` を含む）」
 - 実例（2026-12-03）: 新設の管理ページ `cowork-manage-local-browser` は `copilot/cowork/` 配下にしか存在しない。旧パス `microsoft-365/copilot/cowork/` の登録6本からは辿れても、URL 欄に新ページを足すときは新パスで書く必要がある
