@@ -16,7 +16,8 @@
 ## 提案中
 
 ### B-087: M365 Copilot Release Notes の URL が `copilot/improve/release-notes` へ恒久リダイレクトしている
-- 状態: 提案中 / 初出: 2026-12-11 / 最終確認: 2026-12-15 / 回数: 5
+- 状態: 提案中 / 初出: 2026-12-11 / 最終確認: 2026-12-16 / 回数: 6
+- 実例（2026-12-16）: 登録 URL `microsoft-365/copilot/release-notes` は本日も 301 で `copilot/release-notes` へ転送され、本文は `copilot/improve/release-notes`（`2f804ec6`・December 01）のままだった
 - 実例（2026-12-15）: 登録 URL は本日も 301 で `copilot/release-notes` へ転送され、本文は `copilot/improve/release-notes`（`2f804ec6`・December 01）のままだった
 - 実例（2026-12-14）: 登録 URL は本日も 301 で `copilot/release-notes` へ転送され、本文は `copilot/improve/release-notes`（`2f804ec6`）のままだった
 - 実例（2026-12-13）: 登録 URL `microsoft-365/copilot/release-notes` は本日も 301 で `copilot/release-notes` へ転送され、本文は `copilot/improve/release-notes`（`2f804ec6`）だった
@@ -26,7 +27,8 @@
 - 根拠: 2026-12-11（UTC 12/10 21時台）に `curl` で、登録 URL `microsoft-365/copilot/release-notes` が 301 で `copilot/release-notes` へ、そこから 301 で `copilot/improve/release-notes` へ転送されることを確認した。転送先は 200 で、`git_commit_id` `2f804ec6`・先頭は December 01, 2026 バッチ。本文は変わっておらず、取得障害ではない（`fetch-flow.md`「恒久リダイレクト」）。B-080（Cowork）・B-084（Web 検索統制）と同じ `copilot/` 配下への docset 移設の一部とみられる
 
 ### B-086: Message Center の rss.xml にキャッシュ回避のクエリを付け、観測した先頭の MC 番号と公開時刻を残す
-- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-15 / 回数: 13
+- 状態: 提案中 / 初出: 2026-12-03 / 最終確認: 2026-12-16 / 回数: 14
+- 実例（2026-12-16）: UTC 12/15 21時台に `rss.xml?x=1216` を取得すると `lastBuildDate` は 12/15 19:00Z、先頭は MC1594482 だった。前日記録の先頭 MC1532248（12/14 19:05Z）以降の新着・更新15件を全件読み、MC1593018・MC1593033・MC1593030・MC1593027・MC1592704 を掲載した
 - 実例（2026-12-15）: UTC 12/14 21時台に `rss.xml?x=1215` を取得すると `lastBuildDate` は 12/14 19:05Z、先頭は MC1532248（更新）だった。前日記録の先頭 MC1588807（12/12 00:50Z）以降の新着・更新8件を全件読み、MC1592076（Power Apps Premium の値上げ・ハイライト1）と MC1550533 の 12/14 更新（退役日の延期）を拾った
 - 実例（2026-12-14）: UTC 12/13 21時台に `rss.xml?x=1214` を取得すると `lastBuildDate` は 12/12 00:50Z、先頭は前日と同じ MC1588807 だった（週末）。一方、本日の Learn 突合で見つけた MC1546438 の 12/8 更新（EU の Claude ホスト先の選択）は RSS の並びでは 11/10 公開のまま埋もれており、更新の中身は個別ページを開くまで分からなかった
 - 実例（2026-12-13）: UTC 12/12 21時台に `rss.xml?x=1213` を取得すると `lastBuildDate` は 12/12 00:50Z、先頭は MC1588807（Site Builder・ハイライト2）だった。前日記録の先頭 MC1587361（12/10 23:18Z）以降の新着・更新16件のうち、MC1166852 / MC1288531（Viva Copilot Agent Dashboard の終了・ハイライト1）は 12/11 21:34〜35Z の更新で、前日の巡回時点ではまだ出ていなかった
@@ -101,7 +103,8 @@
 - 根拠: Copilot ブログ（2026-10-28）が改名を告知し、製品の表記は今後数週間で切り替わるとしている。Roadmap 576272 の題名は 10/28 20:19Z に新名へ変わった。一方 Learn は 10/29 時点で `agents-experience/overview` の題名・`manage-usage-github-copilot-harness` の URL とも旧名のままで、今後の改訂で URL が変わる可能性がある
 
 ### B-080: Copilot Cowork の Learn ページが `copilot/cowork/` 配下へ恒久リダイレクトしている
-- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-15 / 回数: 46
+- 状態: 提案中 / 初出: 2026-10-27 / 最終確認: 2026-12-16 / 回数: 47
+- 実例（2026-12-16）: 登録 URL `microsoft-365/copilot/cowork/whats-new` は本日も 301 で `copilot/cowork/whats-new`（12/15 01:03Z `32c89098`・Mistral Large 4 追加）へ転送された
 - 実例（2026-12-15）: 登録 URL `microsoft-365/copilot/cowork/whats-new` は本日も 301 で `copilot/cowork/whats-new` へ転送された
 - 実例（2026-12-14）: `microsoft-365/copilot/cowork/whats-new` は本日も 301 で `copilot/cowork/whats-new`（`a9d79620`）へ転送された
 - 実例（2026-12-13）: `microsoft-365/copilot/cowork/whats-new` は本日も 301 で `copilot/cowork/whats-new`（`a9d79620`）へ転送された
