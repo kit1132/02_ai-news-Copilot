@@ -15,6 +15,13 @@
 
 ## 提案中
 
+### B-088: M365 Copilot Release Notes の項目数を、All features タブの節だけで数える
+- 状態: 提案中 / 初出: 2026-12-17 / 最終確認: 2026-12-17 / 回数: 1
+- 実例（2026-12-17）: 12/17 のダイジェスト（冒頭とハイライト3）・状態ファイル・05 の日次は、December 15 バッチを「38項目」と書いた。同じ版（`128b9703`）を `curl` で取り直し、All features タブの節で数えると34項目だった。kit の確認を経て、5か所を34項目に直した（02 `d48e724`・05 `a90d742`）
+- 対象: `.claude/rules/sites/daily-sources.md`「Microsoft 365 Copilot Release Notes」の備考
+- 変更内容: 備考に「項目数は All features タブ（HTML では `tabpanel_1_all`）にある最新バッチの `## ` 節だけで数え、節内の `What changed:` 行の数を項目数とする。端末別のタブ（Windows / Web / Android / iOS / Mac）は同じ項目の再掲なので足さない。同じ日付の `## ` 見出しが2回以上現れたら、最初の節だけを数える」と足す
+- 根拠: ページには6つのタブがあり、タブごとに同じ日付の `## ` 見出しと項目が再掲される。December 15 バッチは All 34・Web 30・Android 6・iOS 6・Windows 4・Mac 3 で、端末別タブの項目を合わせると All の34項目と一致する。HTML で All の次に並ぶ Windows タブの4を足すと38になるので、タブをまたいで数えた可能性がある（推測。生成時の取得経路と数え方は記録に残っておらず、未確認）。All タブの `What changed:` 行の数は、December 01（7）・November 17（9）・November 4（10）の記録と一致し、October 27（14）は 11/1 の記録と一致した。10/29 の記録は15項目だが、当時の版 `82b8ece5` が手元にないため、食い違いの原因は確かめていない。見出しの端末表記で数える方法は、October 27 の `[Windows, Linux, Mac, Web]` のような想定外の端末名を数え漏らす
+
 ### B-087: M365 Copilot Release Notes の URL が `copilot/improve/release-notes` へ恒久リダイレクトしている
 - 状態: 提案中 / 初出: 2026-12-11 / 最終確認: 2026-12-17 / 回数: 7
 - 実例（2026-12-17）: 登録 URL `microsoft-365/copilot/release-notes` は本日も 301 で `copilot/release-notes` へ転送された。本文 `copilot/improve/release-notes` は 12/16 00:46Z に `128b9703` へ改訂され、先頭が December 15, 2026 になった
