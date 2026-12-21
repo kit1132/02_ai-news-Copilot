@@ -31,7 +31,7 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 備考: 2026-06-07・06-08 に Learn MCP 経由で安定取得を確認（B-001採用、2026-06-10）。WebFetch は403になる日がある
 
 ### Microsoft 365 Copilot Release Notes
-- URL: https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes （旧 `copilot/microsoft-365/release-notes` は 301 で転送される。Learn MCP 経由では 301 が見えず転送先の本文が返る）（B-049採用、2026-10-19）
+- URL: https://learn.microsoft.com/en-us/copilot/improve/release-notes （旧 `copilot/microsoft-365/release-notes` → `microsoft-365/copilot/release-notes` → `copilot/release-notes` → `copilot/improve/release-notes` と 301 が3段で続く。Learn MCP 経由では 301 が見えず転送先の本文が返る）（B-049採用、2026-10-19。B-087採用、2026-12-21）
 - 取得方法: Microsoft Learn MCP → WebFetch
 - 注目点: M365 Copilot全体のリリースノート（Word/Excel/PowerPoint/Outlook/Teams各アプリ別）。Agent Mode、ライセンス変更、新エージェント追加
 - 頻度: 毎日確認
@@ -97,11 +97,11 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
   - https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/enforcement-policy-credits
   - https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management （標準ハーネスの消費レート表）
   - https://learn.microsoft.com/en-us/power-platform/admin/manage-copilot-studio-copilot-credits-capacity （PPAC の容量管理）
-  - https://learn.microsoft.com/en-us/power-platform/admin/manage-usage-github-copilot-harness （GitHub Copilot ハーネスの課金統制）
+  - https://learn.microsoft.com/en-us/power-platform/admin/manage-usage-microsoft-copilot-harness （Microsoft Copilot ハーネス（旧 GitHub Copilot ハーネス、2026-10-28 改名）の課金統制）
 - 取得方法: Microsoft Learn MCP → WebFetch
 - 注目点: ハーネス別の課金方式と課金開始点、Copilot Credits の消費レート、容量割当とオーバレージ、枯渇時のエンフォースメント、購入経路、従量課金の発効日
 - 頻度: 毎日確認（`updated_at` / `git_commit_id` の突合。値が動いた日だけ本文を読む）
-- 備考: 課金3本（`billing-credit-overview` / `billing-manage-buy-credits` / `enforcement-policy-credits`）は `agents-experience/` 配下へ移り、ルート直下の旧パスは 301 ではなく 404 を返す。**Learn にあるのはクレジットの消費レートまでで、1クレジットあたりの USD 単価は月次 PDF（`aka.ms/CopilotCredits/LicensingGuide`・取得不可）にしか無い。取れない間はダイジェストに単価を載せない。** 状態ファイルでは「Copilot Studio ハーネス・課金」「Copilot Studio 課金レート表」「Copilot Credits の容量管理（PPAC）」の3節に記録する（B-022採用、2026-10-19）
+- 備考: 課金3本（`billing-credit-overview` / `billing-manage-buy-credits` / `enforcement-policy-credits`）は `agents-experience/` 配下へ移り、ルート直下の旧パスは 301 ではなく 404 を返す。**Learn にあるのはクレジットの消費レートまでで、1クレジットあたりの USD 単価は月次 PDF（`aka.ms/CopilotCredits/LicensingGuide`・取得不可）にしか無い。取れない間はダイジェストに単価を載せない。** 状態ファイルでは「Copilot Studio ハーネス・課金」「Copilot Studio 課金レート表」「Copilot Credits の容量管理（PPAC）」の3節に記録する（B-022採用、2026-10-19）。`manage-usage-github-copilot-harness` など旧名を含む URL は改名で 301 / 404 になりうる。その場合は `fetch-flow.md` の恒久リダイレクト・404 の手順で差し替える（B-081採用、2026-12-21）
 
 ### Copilot Studio ガイダンスハブ What's New
 - URL: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/whats-new
@@ -111,17 +111,17 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 備考: モデルのライフサイクル管理・ハーネス比較・クレジット統制など、他の登録ソースに出ない記事がここにだけ載る。新規記事の判定は索引の `updated_at` ではなく、`guidance/toc.json` のリンク集合の前日差分で行う（B-034採用、2026-10-19）
 
 ### Copilot Cowork（What's New・モデル・管理者統制）
-- URL（What's New）: https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/whats-new
-- URL（モデル）: https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-models
-- URL（管理者統制）: https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-admin-governance
+- URL（What's New）: https://learn.microsoft.com/en-us/copilot/cowork/whats-new
+- URL（モデル）: https://learn.microsoft.com/en-us/copilot/cowork/cowork-models
+- URL（管理者統制）: https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance
 - URL（前提条件）:
-  - https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-local-browser
-  - https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-network-endpoints
-  - https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development
+  - https://learn.microsoft.com/en-us/copilot/cowork/cowork-local-browser
+  - https://learn.microsoft.com/en-us/copilot/cowork/cowork-network-endpoints
+  - https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development
 - 取得方法: Microsoft Learn MCP → WebFetch
 - 注目点: 月次の新機能節、モデルピッカーと effort レベル、管理者統制と使用量ベース課金
 - 頻度: 毎日確認（What's New）／週1回確認（`cowork-models`・`cowork-admin-governance`・前提条件の3ページの精読）
-- 備考: **モデルの追加・退役は What's New に載らず `cowork-models` にしか現れない。** 状態ファイルでは「Copilot Cowork What's New」「Copilot Cowork（モデル・ブラウザー統制）」の2節に記録する（B-048採用、2026-10-19）。前提条件の3ページは `ms.date` が動いた日に本文の数値（必要な Edge の最低版、エンドポイントのホストパターン・タイムアウト・App ID、プラグインの付随ファイルの数とサイズの上限、SKILL.md のトークン上限）を読み直し、状態ファイルに残した前回の値と突き合わせる（B-072採用、2026-10-20。実例: 9/19 に必要な Edge が 150 系から 152 系に上がったのを21日間見逃した）
+- 備考: **モデルの追加・退役は What's New に載らず `cowork-models` にしか現れない。** 状態ファイルでは「Copilot Cowork What's New」「Copilot Cowork（モデル・ブラウザー統制）」の2節に記録する（B-048採用、2026-10-19）。前提条件の3ページは `ms.date` が動いた日に本文の数値（必要な Edge の最低版、エンドポイントのホストパターン・タイムアウト・App ID、プラグインの付随ファイルの数とサイズの上限、SKILL.md のトークン上限）を読み直し、状態ファイルに残した前回の値と突き合わせる（B-072採用、2026-10-20。実例: 9/19 に必要な Edge が 150 系から 152 系に上がったのを21日間見逃した）。登録 URL は `copilot/cowork/` 配下（旧 `microsoft-365/copilot/cowork/` は 301。新設ページは旧パスからの転送を持たない）（B-080採用、2026-12-21）
 
 ---
 
@@ -295,7 +295,7 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 
 ### Copilot Studio モデル可用性一覧
 - URL（標準ハーネス）: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model
-- URL（GitHub Copilot ハーネス）:
+- URL（Microsoft Copilot ハーネス（旧 GitHub Copilot ハーネス、2026-10-28 改名））:
   - https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability
   - https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-select-agent-model
 - 取得方法: Microsoft Learn MCP → WebFetch。`ms.date` を確認し、動いていたら表を読む
@@ -311,14 +311,15 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 備考: `ai-tools.md` の「Purview によるガバナンス」の一次。`updated_at`・`ms.date` が動いていたら、**月ごとの節の項目数だけを前回と比べ**、数が増えた節だけ本文を読む（過去の月への追記もこれで拾える）。掲載は Copilot・エージェント関連に限る。Copilot 関連の変更は Roadmap と Message Center が先に出すことが多い。状態ファイルでは「Microsoft Purview」節に記録する（B-016採用、2026-10-20）
 
 ### Learn 文書の週次突合（Copilot Studio・M365 Copilot）
-- URL（目次・この2本に固定）:
+- URL（目次・この3本に固定）:
   - https://learn.microsoft.com/en-us/microsoft-copilot-studio/toc.json
-  - https://learn.microsoft.com/en-us/microsoft-365/copilot/toc.json （`cowork/` を含む）
+  - https://learn.microsoft.com/en-us/copilot/toc.json
+  - https://learn.microsoft.com/en-us/copilot/cowork/toc.json
 - 取得方法: curl / WebFetch（toc.json と、各ページの `<meta>` を読む）
 - 注目点: What's New・Roadmap・ブログに出ない Learn ページの新設と改訂（課金・モデル・Cowork・管理者統制）
 - 頻度: 週1回確認（月曜）
-- 備考: 手順は次の4つ（B-074採用、2026-10-20。毎日・docset 全体の突合は重すぎて 10/17 に途絶えたため、週1回・目次2本に絞った。2026-10-20 時点で2本のリンクは計約670件）。
-  ① 2本の toc.json から `href` を全件取り出し、相対パスを解決して重複を除く。ページ数を記録し、前回からの増減（新設・削除）を先に特定する
+- 備考: 手順は次の4つ（B-074採用、2026-10-20。毎日・docset 全体の突合は重すぎて 10/17 に途絶えたため、週1回・目次に絞った。2026-10-20 時点で2本のリンクは計約670件。目次 URL は B-080・B-084 採用、2026-12-21 で現行の3本に差し替えた）。
+  ① 3本の toc.json から `href` を全件取り出し、相対パスを解決して重複を除く。ページ数を記録し、前回からの増減（新設・削除）を先に特定する
   ② 各ページの `<meta name="updated_at">` と `git_commit_id` を読み、前回の突合以降に動いたページを抜き出す。多数のページが同じ `git_commit_id` で動いたときは一括の再ビルドとして1行にまとめる
   ③ 動いたページのうち、ダイジェストに掲載歴が無いものから本文を読む
   ④ 状態ファイルの「docset 全件突合」節に、ページ数・突合した日・改訂されたページを残す。実施できなかった週は「YYYY-MM-DD スキップ（理由）」と書く
