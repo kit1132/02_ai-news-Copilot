@@ -15,6 +15,8 @@
 
 ## 提案中
 
+- B-089: Copilot Managed Runtime Blog（Tech Community）が未登録で、CMR の機能告知を取りこぼしている — 対象: `.claude/rules/sites/daily-sources.md`「高優先」節 / 変更内容: 「Copilot Managed Runtime Blog（Tech Community・公式）」を新設し、RSS URL `https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=copilot-managed-runtime-blog`、取得方法 RSS（`curl --compressed`）→ WebSearch、頻度 毎日確認、注目点「CMR の GA・ALM・統制・課金（Power Apps Premium の自動割り当て等）」で登録する。状態ファイルには同名の節を立てる / 根拠: 12/16 20:16Z の「Introducing ALM deployment targets, approvals, and projects」（TC 4582420。test デプロイ先・本番承認・プロジェクト化）を、登録ソースのどれも拾えず、12/22 に Power Platform Weekly #289 経由で6日遅れで掲載した。同 board の RSS は 2026-12-22 に HTTP 200・`<item>` ありで取得できる。CMR は 2027-02-01 から Power Apps Premium の自動割り当ての対象になる（MC1598761）など、ライセンス面でも追う必要がある / 起票 2026-12-22 / 最終確認 2026-12-22 / 回数 1
+
 ## 既知の取得障害
 
 - azure.microsoft.com: `EGRESS_BLOCKED`（ゲートウェイ拒否。初出 2026-09-06 / 最終確認 2026-09-07）→ 回避策: **`learn.microsoft.com` 配下の Foundry モデルドキュメント**（`azure/foundry/foundry-models/concepts/models-sold-directly-by-azure` および `azure/foundry/openai/how-to/reasoning`）を Microsoft Learn MCP / WebFetch で取得する。⚠️ **オリジンの応答ではなく実行環境のネットワーク egress プロキシによる拒否**で、`curl` が exit 56 / `CONNECT tunnel failed, response 403` を返す（B-025 の判定順序参照）。**サイト側が復旧しても解消せず、許可リストに追加されるまで取得できない。**2026-09-06 の GPT-6 Astra 提供開始で、Azure ブログの一次（`gpt-6-astra-frontier-intelligence-for-work-now-generally-available-in-microsoft-foundry`）が読めず、モデル仕様は Learn 側の Foundry ドキュメントで代替した。⚠️ **`ai-tools.md` が対象と明記する「Azure AI Foundry のモデル提供開始・リージョン展開・料金変更」の告知面が塞がっている。**ゲートウェイ拒否のホストはこれで12本目
