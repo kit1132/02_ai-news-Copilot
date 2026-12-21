@@ -17,6 +17,7 @@
 - `IMPROVEMENT-BACKLOG.md` — 改善提案・取得障害の台帳（改善メモの単一情報源。運用ルールはファイル冒頭参照）
 - `index.html` — 統合ビューア（https://kit1132.github.io/01_ai-news-Master/ ）へのリダイレクト。実体は 01_ai-news-Master/index.html にある。**このファイルは編集不要**
 - `files.json` — ビューアが参照するダイジェストファイル一覧（新しい順、パスはルートからの相対）
+- `state/` — Learn の目次のリンク一覧とページ本文の控え（差分判定用。対象ごとに1ファイルを上書きする。手順は `daily-sources.md` の B-082・B-085）
 
 ## 実行環境
 
@@ -45,7 +46,7 @@ git rev-parse --abbrev-ref HEAD     # → 必ず `main` であることを確認
 ### コミット・push（毎回必ず）
 
 ```bash
-git add digests/ .last-check-state.md IMPROVEMENT-BACKLOG.md files.json
+git add digests/ .last-check-state.md IMPROVEMENT-BACKLOG.md files.json state/
 git commit -m "add daily digest YYYY-MM-DD"
 git push origin HEAD:main           # ← 必ず main に直接 push する
 ```
@@ -74,11 +75,15 @@ git push origin HEAD:main           # ← 必ず main に直接 push する
 3. **カバレッジ自己チェックを実施する**（上記「⚠️ カバレッジ自己チェック」参照）
 4. `IMPROVEMENT-BACKLOG.md` を更新（新規提案の起票・既出提案の回数更新・障害の最終確認日更新。`output-style.md` の改善メモ規定参照）
 5. `files.json` の配列先頭に新ファイルのパス（`digests/YYYY/MM/ai-news-YYYY-MM-DD.md`）を追加
-6. 更新タグを検査する。終了コードが 0 でなければ push しない
+6. 01 の `QUALITY.md` を次で読み、§5 の手順どおりに7項目を確かめる。読めないときは生成を止めずに進め、`fetch-flow.md`「フォールバック発生時の記録ルール」と同じく台帳の「既知の取得障害」に記録する
+   ```
+   curl -fsS https://raw.githubusercontent.com/kit1132/01_ai-news-Master/main/QUALITY.md
+   ```
+7. 更新タグを検査する。終了コードが 0 でなければ push しない
    ```
    python3 scripts/check-update-tags.py digests/YYYY/MM/ai-news-YYYY-MM-DD.md
    ```
-7. **`git push origin HEAD:main` で main に直接 push する**（上の絶対ルール参照。`IMPROVEMENT-BACKLOG.md` を含めること）
+8. **`git push origin HEAD:main` で main に直接 push する**（上の絶対ルール参照。`IMPROVEMENT-BACKLOG.md` を含めること）
 
 ## ルール参照
 

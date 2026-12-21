@@ -37,6 +37,7 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 頻度: 毎日確認
 - 備考: ページが18,000行超と巨大なため、Microsoft Learn MCP で取得し grep で差分確認する（B-002採用）。隔週更新の傾向あり（例: 6/2 の次は 6/16 前後見込み。B-003採用、2026-06-10）。**Learn MCP が使えない場合も WebSearch の二次メディア要約で代替せず、WebFetch で本ページを直接取得し分割読みすること（一次確認基準は `fetch-flow.md` 参照。B-009採用、2026-07-02）**
   ⚠️ **最新バッチの有無を `microsoft_docs_search` の返す日付見出しの並びで判定しない。`microsoft_docs_fetch` でページ本文を取得し、先頭の `## ` 見出し（＝最新バッチ日）を直接読んで判定すること。** docs_search は「新着の存在に気づく」用途に限定する。2026-07-30・07-31 は docs_search が July 15 → July 01 → June 16 の順で返したため「7月の追加バッチはゼロ」と誤判定したが、08-01 に docs_fetch で本文先頭を読むと「July 29, 2026」（対象期間 7/15〜7/29・全10項目）だった。取りこぼした10項目には Agent Builder の SharePoint リスト知識ソース対応（Roadmap 561920）が含まれる（B-019採用、2026-08-02）
+  項目数は All features タブ（HTML では `tabpanel_1_all`）にある最新バッチの `## ` 節だけで数え、節内の `What changed:` 行の数を項目数とする。端末別のタブ（Windows / Web / Android / iOS / Mac）は同じ項目の再掲なので足さない。同じ日付の `## ` 見出しが2回以上現れたら、最初の節だけを数える（B-088採用、2026-12-21。実例: December 15 バッチは All features タブで34項目。HTML で次に並ぶ Windows タブの4を足すと38になる）
 
 ### Microsoft 365 Roadmap
 - URL: https://www.microsoft.com/en-us/microsoft-365/roadmap
@@ -72,11 +73,13 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 
 ### M365 Message Center Archive
 - URL: https://mc.merill.net/
+- RSS URL（優先）: https://mc.merill.net/rss.xml
 - 検索キーワード（WebSearch用）: `Microsoft 365 Message Center Copilot Power Platform 2026`
-- 取得方法: WebFetch → WebSearch
+- 取得方法: RSS（`curl --compressed`）→ WebFetch → WebSearch
 - 注目点: テナント管理者向け変更通知のアーカイブ。Roadmapが「予定」、Release Notesが「リリース済」に対し、こちらは「展開中の変更と影響範囲」を扱う
 - 頻度: 毎日確認
 - 備考: 非公式の個人運営アーカイブ（Merill Fernando氏）。公式Message Center（admin.microsoft.com）とは差分が生じる可能性あり。テナント管理者権限不要で閲覧できる点が利点
+  新着は、前回記録した先頭 MC の `pubDate` より新しい `pubDate` を持つ項目を全件拾う（更新された通知は、更新時刻の位置へ並び直す）。巡回のたびに、観測した先頭の MC 番号と `pubDate` を状態ファイルに残す（「新着なし」の日も残す）。先頭の `pubDate` が巡回時刻より半日以上古い日が多いが、アーカイブ側の更新間隔とみられ、取り直しても新しくならない。前回の先頭からの全件読みで翌日に拾う。末尾に `?x=<当日MMDD>` を付けても害はないが、キャッシュ回避の効果は確かめられていない（B-086採用、2026-12-21。実例: 12/4 はトップページも、12/21 は別のクエリ値と HTML の一覧も、同じ先頭 MC だった）
 
 ### Copilot Studio Blog（Tech Community・公式）
 - URL: https://techcommunity.microsoft.com/category/microsoft365copilot/blog/copilot-studio-blog
@@ -102,6 +105,7 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 注目点: ハーネス別の課金方式と課金開始点、Copilot Credits の消費レート、容量割当とオーバレージ、枯渇時のエンフォースメント、購入経路、従量課金の発効日
 - 頻度: 毎日確認（`updated_at` / `git_commit_id` の突合。値が動いた日だけ本文を読む）
 - 備考: 課金3本（`billing-credit-overview` / `billing-manage-buy-credits` / `enforcement-policy-credits`）は `agents-experience/` 配下へ移り、ルート直下の旧パスは 301 ではなく 404 を返す。**Learn にあるのはクレジットの消費レートまでで、1クレジットあたりの USD 単価は月次 PDF（`aka.ms/CopilotCredits/LicensingGuide`・取得不可）にしか無い。取れない間はダイジェストに単価を載せない。** 状態ファイルでは「Copilot Studio ハーネス・課金」「Copilot Studio 課金レート表」「Copilot Credits の容量管理（PPAC）」の3節に記録する（B-022採用、2026-10-19）。`manage-usage-github-copilot-harness` など旧名を含む URL は改名で 301 / 404 になりうる。その場合は `fetch-flow.md` の恒久リダイレクト・404 の手順で差し替える（B-081採用、2026-12-21）
+  上のページの本文の控えを `state/learn-pages/` に1ページ1ファイルで置く。ファイル名は `learn.microsoft.com/en-us/` より後ろのパスの `/` を `_` に置き換え、末尾を `.md` にしたもの（例: `microsoft-copilot-studio_agents-experience_billing-credit-overview.md`）。控えの中身は `curl -sS --compressed -H "Accept: text/markdown" <URL>` の出力をそのまま使う（Learn は本文を Markdown で返し、同じ版なら毎回同じ内容になる。先頭に `updated_at` も付く）。`git_commit_id` が動いた日は取り直し、`git show HEAD:<控えのパス>`（前回コミットした版）と `diff` で比べ、差分を状態ファイルに書いてから上書きする。`ms.date` が動かない改訂も、この diff で実質的な変更か再ビルドかを判定する。控えが無いページは、`git_commit_id` が動いていない日でも保存しておく。`curl` で 200 と `text/markdown` が返らなかった日は控えを上書きしない（WebFetch や MCP の要約で置き換えると、次の diff が全行になる）。URL を差し替えたときは、控えのファイル名も改める。比べる相手を HEAD の控えにするのは、セッション開始時の `git fetch origin main --depth=1` で履歴が1コミットに切られ、それより前の版をたどれないため（B-085採用、2026-12-21。実例: 12/6 の `billing-credit-overview` の改訂で、容量パックの節が今回消えたのかを前回の本文が無く特定できなかった）
 
 ### Copilot Studio ガイダンスハブ What's New
 - URL: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/whats-new
@@ -122,6 +126,7 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 注目点: 月次の新機能節、モデルピッカーと effort レベル、管理者統制と使用量ベース課金
 - 頻度: 毎日確認（What's New）／週1回確認（`cowork-models`・`cowork-admin-governance`・前提条件の3ページの精読）
 - 備考: **モデルの追加・退役は What's New に載らず `cowork-models` にしか現れない。** 状態ファイルでは「Copilot Cowork What's New」「Copilot Cowork（モデル・ブラウザー統制）」の2節に記録する（B-048採用、2026-10-19）。前提条件の3ページは `ms.date` が動いた日に本文の数値（必要な Edge の最低版、エンドポイントのホストパターン・タイムアウト・App ID、プラグインの付随ファイルの数とサイズの上限、SKILL.md のトークン上限）を読み直し、状態ファイルに残した前回の値と突き合わせる（B-072採用、2026-10-20。実例: 9/19 に必要な Edge が 150 系から 152 系に上がったのを21日間見逃した）。登録 URL は `copilot/cowork/` 配下（旧 `microsoft-365/copilot/cowork/` は 301。新設ページは旧パスからの転送を持たない）（B-080採用、2026-12-21）
+  上の6ページも、本文の控え（`state/learn-pages/`）と差分の取り方は「Copilot Studio ライセンス・課金」の備考と同じにする（B-085採用、2026-12-21。実例: `cowork-models` は 12/7〜12/10 に `ms.date` 11/6 のまま3回改訂されたが、どれも差分を特定できなかった）
 
 ---
 
@@ -180,6 +185,7 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 注目点: M365 Copilot / Agent 365 のライセンス前提条件、CSP での提供開始、スペシャライゼーション要件、価格改定、プロモーションの期限
 - 頻度: 毎日確認（`updated_at` の突合。月内にも項目の追記が続くため）
 - 備考: 登録ソースのどれにも出ない、期限つきのライセンス一次が載る。URL は `<年>-<月>` 形式で、旧 `<月>-<年>` 形式は 404 を返す。当月ページは索引から当月のリンクを取って開く（月初の数日は 404 のことがある）。状態ファイルでは「M365 Licensing / Packaging」節に記録する（B-013採用、B-067 を統合、2026-10-19）
+  改訂で節が消えたときは、撤回とも存続とも書かず「ページから消えた（撤回の告知なし）」と記録し、ダイジェストの「次の節目」から期日を外さない。撤回と扱うのは、Message Center・製品ブログ・同ページの本文が撤回を告げたときだけにする。このページも本文の控えを「Copilot Studio ライセンス・課金」の備考（B-085）と同じ手順で `state/learn-pages/` に残し、`updated_at` が動いた日は控えとの差分で `## ` 見出しの増減を確かめる。消えた節は、元の発効日を過ぎるまで、`updated_at` が動くたびに戻ったかを確かめる（B-083採用、2026-12-21。実例: 「Update on the Microsoft Data Governance strategy」の節は 11/11 に消え、11/12 に Date を改めて戻った）
 
 ### Agent 365 Blog（Tech Community・公式）
 - RSS URL（取得はこちら必須）: https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=agent-365-blog
@@ -277,6 +283,7 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 注目点: Power Apps / Power Automate / Dataverse / コネクタの非推奨・廃止予定の公式一覧。破壊的変更の検知
 - 頻度: 毎日確認（`updated_at` の突合のみ）（B-058採用、2026-10-19）
 - 備考: 2026-06-10 追加。変更があった項目はダイジェストで「破壊的変更」として目立たせる。研修資料の陳腐化チェックにも使う。**節は発効日を本文に書くだけで、追記から発効まで1週間を切ることがある**（2026-09-04 追記の項目は発効まで5日）（B-058採用、2026-10-19）
+  改訂で節が消えたときは、撤回とも存続とも書かず「一覧から消えた（撤回の告知なし）」と記録し、ダイジェストの「次の節目」から期日を外さない。撤回と扱うのは、Message Center・製品ブログ・同ページの本文が撤回を告げたときだけにする。このページも本文の控えを「Copilot Studio ライセンス・課金」の備考（B-085）と同じ手順で `state/learn-pages/` に残し、`updated_at` が動いた日は控えとの差分で `## ` 見出しの増減を確かめる。消えた節は、元の発効日を過ぎるまで、`updated_at` が動くたびに戻ったかを確かめる（B-083採用、2026-12-21。実例: 「Retirement of Describe it to design it in Power Automate」の節は 10/30 に消え、11/2 に同じ本文で戻った。11/30 の退役は MC1537406 が告げた）
 
 ### M365 Copilot プロンプト作成コース（MS-4005 動画コレクション）
 - URL: https://learn.microsoft.com/collections/d4y3hkm5p12je2
@@ -319,10 +326,10 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 注目点: What's New・Roadmap・ブログに出ない Learn ページの新設と改訂（課金・モデル・Cowork・管理者統制）
 - 頻度: 週1回確認（月曜）
 - 備考: 手順は次の4つ（B-074採用、2026-10-20。毎日・docset 全体の突合は重すぎて 10/17 に途絶えたため、週1回・目次に絞った。2026-10-20 時点で2本のリンクは計約670件。目次 URL は B-080・B-084 採用、2026-12-21 で現行の3本に差し替えた）。
-  ① 3本の toc.json から `href` を全件取り出し、相対パスを解決して重複を除く。ページ数を記録し、前回からの増減（新設・削除）を先に特定する
+  ① 3本の toc.json を `curl` で取り、JSON として読めたときだけ使う（WebFetch の要約は使わない）。`href` を全件取り出す（`items` と `children` を再帰で辿り、目次の URL を基準に相対パスを解決し、`#` と `?` から後ろを落とす）。URL は `https://learn.microsoft.com/en-us/<パス>` の形に揃え（`/en-us/` が無いものには付ける。無い形は 302 で転送される）、重複を除いてから数える。ページ数を記録し、新しい一覧を `LC_ALL=C sort -u` で並べ、`git show HEAD:state/learn-toc/<目次名>.txt`（前回の一覧）と `LC_ALL=C comm` で比べて、前回からの増減（新設・削除）を先に特定する（B-082採用、2026-12-21）
   ② 各ページの `<meta name="updated_at">` と `git_commit_id` を読み、前回の突合以降に動いたページを抜き出す。多数のページが同じ `git_commit_id` で動いたときは一括の再ビルドとして1行にまとめる
   ③ 動いたページのうち、ダイジェストに掲載歴が無いものから本文を読む
-  ④ 状態ファイルの「docset 全件突合」節に、ページ数・突合した日・改訂されたページを残す。実施できなかった週は「YYYY-MM-DD スキップ（理由）」と書く
+  ④ 状態ファイルの「docset 全件突合」節に、ページ数・突合した日・①の新設と削除・改訂されたページを残す。①の比較のあと、目次ごとの一覧を `state/learn-toc/<目次名>.txt`（`microsoft-copilot-studio.txt` / `copilot.txt` / `copilot_cowork.txt`。1行1URL）へ上書きで保存し、コミットに含める。一覧が無い初回は保存だけにする。比べる相手を HEAD の一覧にするのは、セッション開始時の `git fetch origin main --depth=1` で履歴が1コミットに切られ、それより前の版をたどれないため。実施できなかった週は「YYYY-MM-DD スキップ（理由）」と書く（B-082採用、2026-12-21）
 
 ---
 
