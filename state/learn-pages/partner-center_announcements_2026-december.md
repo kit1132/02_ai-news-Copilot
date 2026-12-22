@@ -2,13 +2,36 @@
 title: December 2026 announcements - Partner Center announcements | Microsoft Learn
 description: December 2026 announcements for Microsoft Partner Center including new capabilities, promotions, offers, markets, or changes to existing offers
 canonicalUrl: https://learn.microsoft.com/en-us/partner-center/announcements/2026-december
-updated_at: 2026-12-21T17:03:00.0000000Z
+updated_at: 2026-12-21T23:03:00.0000000Z
 platformId: 698b890d-fef4-411b-7704-bc3296d64fea
 ---
 
 # December 2026 announcements - Partner Center announcements
 
 This article provides the announcements for Microsoft Partner Center for December 2026.
+
+## Help customers defend against ARTEX with the Perception trial, now open to customers with ME5 or ME7
+
+*Help customers defend against ARTEX AI cyberattacks with the expanded Perception trial, now available for customers with ME5 or ME7 license.*
+
+- **Date**: December 21, 2026
+- **Workspace**: General
+- **Impacted audience**: Customers and partners licensed for Microsoft 365 E5 or Microsoft 365 E7. To activate Perception trial, deploy Defender P2 and establish Azure PayGo billing.
+
+### Details
+
+Starting Monday, December 21, 2026, eligible organizations can get up to $6,000 (USD) in usage credits to try Microsoft Perception, our agentic security system, for 30 days after activation. The trial is self-serve in the Microsoft Defender portal, with no nomination or approval needed.
+
+To start, use your credits as Customer Zero: activate the trial in your own tenant, run the *Protect against a threat playbook* on ARTEX, and see what Perception finds. Then, guide eligible customers to claim their own $6,000 in credits and pair them with your services. The offer closes January 31, 2027. [Partners and customers can find additional details and the full terms and conditions of the offer within the Microsoft blog post on this topic.](https://aka.ms/Defend-against-ARTEX)
+
+### Next steps
+
+- **Learn about ARTEX** and how it affects your customers with [ARTEX partner resources](https://aka.ms/ARTEX-PartnerResources), including the ARTEX for Partners L100 and L400 decks, ARTEX Guidance for SMB, and the ARTEX for SMB Partner Checklist. Stay current with ongoing ARTEX coverage on the Microsoft Security blog.
+- **Missed the December 17 partner briefing?** Watch [Beyond patching: Protecting your customers against AI-enabled attacks like ARTEX](https://aka.ms/PartnerBriefingCall-Dec17Recording) on demand.
+- **Activate your Microsoft Perception trial** in your own tenant and run the *Protect against a threat playbook* on ARTEX. See how it works in [Defending against ARTEX with Microsoft Perception](https://www.microsoft.com/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/), and use the [Microsoft Perception operations guide](/en-us/security/agentic-security/operations/overview) on Microsoft Learn to set up and run your trial. Otherwise, the customer can set up their own separate Azure subscription and activate it directly. Gov Cloud and EDU aren't eligible.
+- **Check out Perception in action** with [the Perception demo library](https://demos.microsoft.com/app/playlists/1832) and use ASPX (AI Business Solutions & Security Insights) in Partner Center to shortlist customers for the Perception trial. Eligible customers have a Microsoft 365 E5 or E7 license. The strongest proof of ownership is the Tenant details licensing profile, which shows the SKU name, status, included quantity, and subscription start date. For a bulk view across all partner-attributed subscriptions, use the Subscription details report in Download Reports. Partners should count only full Microsoft 365 E5/E7 SKUs, not add-ons such as E5 Security. Once the list is built, partners confirm eligibility through the Perception first-run experience in the customer portal.
+- **Get your team ready** with [Microsoft Perception skilling](https://skilling-hub.com/listing/mm:fy-27-project-perception). Start with the 5-minute Microskilling, then sign up for role-based training for [SOC and detection teams](https://skilling-hub.com/listing/on::02099::012027::td::en::coordinate-agentic) (January 19 to 21, 2027) or [partner sellers](https://skilling-hub.com/listing/on::02102::012027::sa::en::position-microsoft) (January 27, 2027).
+- **Join the [Microsoft Security Partner Community on LinkedIn](https://aka.ms/SecurityPartnerLICommunity)** to stay up to date as new ARTEX and Microsoft Perception resources become available.
 
 ## CSP Program Guide clarifications take effect January 19, 2027
 
