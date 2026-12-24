@@ -15,6 +15,13 @@
 
 ## 提案中
 
+### B-091: Claude のサブプロセッサーのページが未登録で、利用条件の改訂を定例の巡回では検知できない
+- 対象: `.claude/rules/sites/daily-sources.md`「高優先」（新しい節）
+- 変更内容: `https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor` を毎日確認（`updated_at` / `git_commit_id` の突合）で登録する。本文の控えと差分の取り方は「Copilot Studio ライセンス・課金」の備考（B-085）と同じにする
+- 根拠: Claude の利用条件（既定のオン・オフ、データ保持、EU のホスト先、社外利用の可否）は、このページにまとまって載る。12/23 23:40Z の改訂（`729bbd8c`）で Opus 5.6 と Fable に「内部利用だけ」の条件が書かれたが、週次突合の次回は 12/28 で、12/25 は定例外の突合で見つけた。控えが無いため、差分は Learn MCP の検索に残っていた旧版の断片で確かめた
+- 状態: 提案中
+- 初出: 2026-12-25 / 最終確認: 2026-12-25 / 回数: 1
+
 ## 既知の取得障害
 
 - azure.microsoft.com: `EGRESS_BLOCKED`（ゲートウェイ拒否。初出 2026-09-06 / 最終確認 2026-09-07）→ 回避策: **`learn.microsoft.com` 配下の Foundry モデルドキュメント**（`azure/foundry/foundry-models/concepts/models-sold-directly-by-azure` および `azure/foundry/openai/how-to/reasoning`）を Microsoft Learn MCP / WebFetch で取得する。⚠️ **オリジンの応答ではなく実行環境のネットワーク egress プロキシによる拒否**で、`curl` が exit 56 / `CONNECT tunnel failed, response 403` を返す（B-025 の判定順序参照）。**サイト側が復旧しても解消せず、許可リストに追加されるまで取得できない。**2026-09-06 の GPT-6 Astra 提供開始で、Azure ブログの一次（`gpt-6-astra-frontier-intelligence-for-work-now-generally-available-in-microsoft-foundry`）が読めず、モデル仕様は Learn 側の Foundry ドキュメントで代替した。⚠️ **`ai-tools.md` が対象と明記する「Azure AI Foundry のモデル提供開始・リージョン展開・料金変更」の告知面が塞がっている。**ゲートウェイ拒否のホストはこれで12本目

@@ -16,7 +16,7 @@ Important
 
 This article includes information about *Azure Bot Service skills*, a code-based way to extend the capabilities of an agent in the standard harness. Azure Bot Service skills are different from:
 
-- *Agent skills*, instruction-based skills that you add to agents powered by the GitHub Copilot or Customer Conversation harness. Learn more in [Skills overview for agents](agents-experience/skills-overview).
+- *Agent skills*, instruction-based skills that you add to agents powered by the Microsoft Copilot or Customer Conversation harness. Learn more in [Skills overview for agents](agents-experience/skills-overview).
 - *Plugin skills*, a capability that a Microsoft Copilot plugin can include. Learn more in [Skills as plugin capabilities](/en-us/microsoft-365/copilot/extensibility/plugin-type-skills).
 
 This article covers licensing details for agents powered by the standard harness.
