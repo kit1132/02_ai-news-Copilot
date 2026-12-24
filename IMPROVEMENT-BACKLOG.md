@@ -15,8 +15,6 @@
 
 ## 提案中
 
-- B-090: モデル可用性表の本文の控えが無く、改訂の差分を特定できない — 対象: `.claude/rules/sites/daily-sources.md`「Copilot Studio モデル可用性一覧」の備考 / 変更内容: 登録 URL 3本（`authoring-select-agent-model`、`agents-experience/authoring-agent-model-availability`、`agents-experience/authoring-select-agent-model`）も、本文の控え（`state/learn-pages/`）と差分の取り方を「Copilot Studio ライセンス・課金」の備考（B-085）と同じにする / 根拠: `authoring-agent-model-availability` は 12/16 01:04Z（`c26980dc`）と 12/22 01:04Z（`50dbb363`）に改訂されたが、モデル数と退役日が前回の記録と同じで、どちらも何が変わったかを特定できなかった。B-085 の対象は課金・Cowork・Partner Center・非推奨一覧で、モデル表は入っていない / 起票 2026-12-23 / 最終確認 2026-12-23 / 回数 1
-
 ## 既知の取得障害
 
 - azure.microsoft.com: `EGRESS_BLOCKED`（ゲートウェイ拒否。初出 2026-09-06 / 最終確認 2026-09-07）→ 回避策: **`learn.microsoft.com` 配下の Foundry モデルドキュメント**（`azure/foundry/foundry-models/concepts/models-sold-directly-by-azure` および `azure/foundry/openai/how-to/reasoning`）を Microsoft Learn MCP / WebFetch で取得する。⚠️ **オリジンの応答ではなく実行環境のネットワーク egress プロキシによる拒否**で、`curl` が exit 56 / `CONNECT tunnel failed, response 403` を返す（B-025 の判定順序参照）。**サイト側が復旧しても解消せず、許可リストに追加されるまで取得できない。**2026-09-06 の GPT-6 Astra 提供開始で、Azure ブログの一次（`gpt-6-astra-frontier-intelligence-for-work-now-generally-available-in-microsoft-foundry`）が読めず、モデル仕様は Learn 側の Foundry ドキュメントで代替した。⚠️ **`ai-tools.md` が対象と明記する「Azure AI Foundry のモデル提供開始・リージョン展開・料金変更」の告知面が塞がっている。**ゲートウェイ拒否のホストはこれで12本目
@@ -31,8 +29,9 @@
 
 ## アーカイブ（採用済み・見送り）
 
-- 2026-12-24 kit 承認により B-089 をルールへ反映した（このアーカイブ移動と同じコミット）
+- 2026-12-24 kit 承認により B-089・B-090 をルールへ反映した（提案ごとに別のコミット。アーカイブ移動はそれぞれ同じコミット）
 - B-089: Copilot Managed Runtime Blog（Tech Community）が未登録で、CMR の機能告知を取りこぼしている — **採用済み（2026-12-24・kit 承認により反映）**。文面を補って反映。daily-sources.md「高優先」に「Copilot Managed Runtime Blog（Tech Community・公式）」を新設し、検索キーワードと備考（RSS が本文を含むこと、`<item>` 0件の扱い、`pubDate` が付け替わるので記事 ID でも新着を判定すること）を足した。状態ファイルに同名の節を立て、登録時点の2件（4582420・4571846）を既読として記録した
+- B-090: モデル可用性表の本文の控えが無く、改訂の差分を特定できない — **採用済み（2026-12-24・kit 承認により反映）**。daily-sources.md「Copilot Studio モデル可用性一覧」の備考に、登録 URL 3本も B-085 と同じ手順で `state/learn-pages/` に控えを残すことと、控えが無いので採用後の最初のセッションで保存することを足した。頻度（週1回）は変えていない
 - 2026-12-21 kit 承認により B-082・B-083・B-085・B-086・B-088 をルールへ反映した（このアーカイブ移動と同じコミット）
 - B-082: 週次突合で目次のリンク一覧を保存し、前回との増減を特定できるようにする — **採用済み（2026-12-21・kit 承認により反映）**。保存方式を変えて反映。日付つきファイルを増やさず、目次ごとに `state/learn-toc/<目次名>.txt` を上書きし、上書きの前に `git show HEAD:` の版（前回コミットした一覧）と `LC_ALL=C comm` で比べる（セッション開始時の `git fetch origin main --depth=1` で履歴が1コミットに切られ、それより前の版をたどれないため）。daily-sources.md「Learn 文書の週次突合」の手順①に、`curl` で取り JSON として読めたときだけ使うこと、URL の正規化（`/en-us/` 付きに揃える・`#` と `?` から後ろを落とす）と重複除去を、④に一覧の保存を足した。12/14 の実例にある目次 URL の差し替えは B-084 で反映済み
 - B-083: 非推奨一覧から節が消えても撤回と扱わず、撤回の告知を確かめるまで期日を追い続ける — **採用済み（2026-12-21・kit 承認により反映）**。daily-sources.md「Power Platform 重要な変更（非推奨のお知らせ）」と「Microsoft Partner Center 月次アナウンス」の備考に同じ扱いを足した（Partner Center 側は「ページから消えた」と書く）。消えた節を見つけられるよう、2ページとも本文の控えを B-085 と同じ手順で残す

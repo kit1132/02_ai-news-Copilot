@@ -317,6 +317,7 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 注目点: 可用性表の Retired / Default の変化、地域列の追加、experimental / preview からの昇格
 - 頻度: 週1回確認（Copilot Cowork の `cowork-models` と同じ日）
 - 備考: モデル表は告知より大きく遅れる（9/30 の TC 告知のモデル2件は、10/19 時点でどの表にも未掲載）。表を毎日見ても検知は早くならないので、提供開始の判定は `fetch-flow.md`「一次情報源の『確認済み』基準」の告知の扱いに従う。状態ファイルでは「Copilot Studio モデル可用性一覧」節に記録する（B-035採用、2026-10-20）
+  登録 URL の3本も、本文の控え（`state/learn-pages/`）と差分の取り方は「Copilot Studio ライセンス・課金」の備考（B-085）と同じにする。3本とも控えがまだ無いので、採用後の最初のセッションで、確認日でなくても保存する（B-090採用、2026-12-24。実例: `agents-experience/authoring-agent-model-availability` は 12/22 01:04Z に改訂されたが、提供中のモデル数と退役日が前回の記録と同じで、何が変わったかを特定できなかった）
 
 ### Microsoft Purview - What's new
 - URL: https://learn.microsoft.com/en-us/purview/whats-new
