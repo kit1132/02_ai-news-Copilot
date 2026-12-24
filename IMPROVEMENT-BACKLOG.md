@@ -15,7 +15,6 @@
 
 ## 提案中
 
-- B-089: Copilot Managed Runtime Blog（Tech Community）が未登録で、CMR の機能告知を取りこぼしている — 対象: `.claude/rules/sites/daily-sources.md`「高優先」節 / 変更内容: 「Copilot Managed Runtime Blog（Tech Community・公式）」を新設し、RSS URL `https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=copilot-managed-runtime-blog`、取得方法 RSS（`curl --compressed`）→ WebSearch、頻度 毎日確認、注目点「CMR の GA・ALM・統制・課金（Power Apps Premium の自動割り当て等）」で登録する。状態ファイルには同名の節を立てる / 根拠: 12/16 20:16Z の「Introducing ALM deployment targets, approvals, and projects」（TC 4582420。test デプロイ先・本番承認・プロジェクト化）を、登録ソースのどれも拾えず、12/22 に Power Platform Weekly #289 経由で6日遅れで掲載した。同 board の RSS は 2026-12-22 に HTTP 200・`<item>` ありで取得できる。CMR は 2027-02-01 から Power Apps Premium の自動割り当ての対象になる（MC1598761）など、ライセンス面でも追う必要がある / 起票 2026-12-22 / 最終確認 2026-12-24 / 回数 3
 - B-090: モデル可用性表の本文の控えが無く、改訂の差分を特定できない — 対象: `.claude/rules/sites/daily-sources.md`「Copilot Studio モデル可用性一覧」の備考 / 変更内容: 登録 URL 3本（`authoring-select-agent-model`、`agents-experience/authoring-agent-model-availability`、`agents-experience/authoring-select-agent-model`）も、本文の控え（`state/learn-pages/`）と差分の取り方を「Copilot Studio ライセンス・課金」の備考（B-085）と同じにする / 根拠: `authoring-agent-model-availability` は 12/16 01:04Z（`c26980dc`）と 12/22 01:04Z（`50dbb363`）に改訂されたが、モデル数と退役日が前回の記録と同じで、どちらも何が変わったかを特定できなかった。B-085 の対象は課金・Cowork・Partner Center・非推奨一覧で、モデル表は入っていない / 起票 2026-12-23 / 最終確認 2026-12-23 / 回数 1
 
 ## 既知の取得障害
@@ -32,6 +31,8 @@
 
 ## アーカイブ（採用済み・見送り）
 
+- 2026-12-24 kit 承認により B-089 をルールへ反映した（このアーカイブ移動と同じコミット）
+- B-089: Copilot Managed Runtime Blog（Tech Community）が未登録で、CMR の機能告知を取りこぼしている — **採用済み（2026-12-24・kit 承認により反映）**。文面を補って反映。daily-sources.md「高優先」に「Copilot Managed Runtime Blog（Tech Community・公式）」を新設し、検索キーワードと備考（RSS が本文を含むこと、`<item>` 0件の扱い、`pubDate` が付け替わるので記事 ID でも新着を判定すること）を足した。状態ファイルに同名の節を立て、登録時点の2件（4582420・4571846）を既読として記録した
 - 2026-12-21 kit 承認により B-082・B-083・B-085・B-086・B-088 をルールへ反映した（このアーカイブ移動と同じコミット）
 - B-082: 週次突合で目次のリンク一覧を保存し、前回との増減を特定できるようにする — **採用済み（2026-12-21・kit 承認により反映）**。保存方式を変えて反映。日付つきファイルを増やさず、目次ごとに `state/learn-toc/<目次名>.txt` を上書きし、上書きの前に `git show HEAD:` の版（前回コミットした一覧）と `LC_ALL=C comm` で比べる（セッション開始時の `git fetch origin main --depth=1` で履歴が1コミットに切られ、それより前の版をたどれないため）。daily-sources.md「Learn 文書の週次突合」の手順①に、`curl` で取り JSON として読めたときだけ使うこと、URL の正規化（`/en-us/` 付きに揃える・`#` と `?` から後ろを落とす）と重複除去を、④に一覧の保存を足した。12/14 の実例にある目次 URL の差し替えは B-084 で反映済み
 - B-083: 非推奨一覧から節が消えても撤回と扱わず、撤回の告知を確かめるまで期日を追い続ける — **採用済み（2026-12-21・kit 承認により反映）**。daily-sources.md「Power Platform 重要な変更（非推奨のお知らせ）」と「Microsoft Partner Center 月次アナウンス」の備考に同じ扱いを足した（Partner Center 側は「ページから消えた」と書く）。消えた節を見つけられるよう、2ページとも本文の控えを B-085 と同じ手順で残す

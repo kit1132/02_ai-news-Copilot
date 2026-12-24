@@ -203,6 +203,14 @@ RSS URLの記載がないソースはRSS未提供。Cloudflare等のbot対策に
 - 頻度: 毎日確認
 - 備考: `ai-tools.md` が対象とする「SharePoint の AI 機能」の一次。記事の HTML は 403 のことがあるが、RSS が本文を含む。`board.id=SPBlog` は旧 ID のまま有効。`<item>` が0件なら改称を疑う（`fetch-flow.md`「200 を返すが中身が空のフィードの扱い」）。状態ファイルでは「SharePoint Blog / Copilot in SharePoint」節に記録する（B-015採用、2026-10-20。未登録の間に 10/15 の記事を取りこぼした）
 
+### Copilot Managed Runtime Blog（Tech Community・公式）
+- RSS URL（取得はこちら必須）: https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=copilot-managed-runtime-blog
+- 検索キーワード（WebSearch用）: `site:techcommunity.microsoft.com "Copilot Managed Runtime" 2026`
+- 取得方法: RSS（`curl --compressed`）→ WebSearch
+- 注目点: CMR の GA・ALM・統制・課金（Power Apps Premium の自動割り当て等）
+- 頻度: 毎日確認
+- 備考: Copilot Managed Runtime（CMR）の製品ブログ。RSS が本文を含む（2026-12-24 実測: `<item>` 2件、`description` は各7,000字前後）。`<item>` が0件なら改称を疑う（`fetch-flow.md`「200 を返すが中身が空のフィードの扱い」）。`pubDate` は付け替わることがある（11/18 号で既報の GA を告げる記事が、12/16 の `pubDate` で入っている）ので、新着は日付だけでなく記事 ID（URL 末尾の番号）でも判定する。状態ファイルでは「Copilot Managed Runtime Blog（Tech Community・公式）」節に記録する（B-089採用、2026-12-24。未登録の間、12/16 の ALM の告知を 12/22 号まで載せられなかった）
+
 ### Qiita タグフィード（日本語実務情報）
 - RSS URL（すべて巡回）:
   - https://qiita.com/tags/copilotstudio/feed
