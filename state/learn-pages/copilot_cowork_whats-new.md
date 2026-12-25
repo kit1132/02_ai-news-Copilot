@@ -2,7 +2,7 @@
 title: What's new in Copilot Cowork | Microsoft Learn
 description: Discover the latest features and improvements in Microsoft 365 Copilot Cowork.
 canonicalUrl: https://learn.microsoft.com/en-us/copilot/cowork/whats-new
-updated_at: 2026-12-18T19:11:00.0000000Z
+updated_at: 2026-12-25T01:03:00.0000000Z
 platformId: 8329324e-918d-dce2-84ff-43161fb177fa
 ---
 
@@ -16,6 +16,8 @@ This article lists recent features, improvements, and changes in Microsoft Copil
 
 | Feature | Description | Learn more |
 | --- | --- | --- |
+| Claude Opus 5.6 model | Opus 5.6 is available in the model selector for complex, high stakes work. | [Choose a model for Cowork](cowork-models#available-models) |
+| Claude Sonnet 5.6 model | Sonnet 5.6 is available in the model selector as the efficient choice for everyday tasks. | [Choose a model for Cowork](cowork-models#available-models) |
 | Image-generation hosting and Japan processing | Clarified how your organization's OpenAI subprocessor setting determines worldwide image-generation hosting and why neither hosting option currently provides in-country image processing in Japan. | [Image-generation hosting and processing](responsible-ai/cowork-responsible-ai-faq#how-does-cowork-generate-images) |
 | ChatGPT Images 2.6 | Cowork uses ChatGPT Images 2.6 for image generation. | [Generate images](use-cowork#generate-images) |
 | Control local browser actions | Cowork can perform web tasks in Microsoft Edge on a user's device, using that user's browser profile and existing sign-ins. An admin can control who can use local browser actions and which sites those actions can access. | [Manage local browser use for Copilot Cowork](cowork-manage-local-browser) |
@@ -41,7 +43,7 @@ This article lists recent features, improvements, and changes in Microsoft Copil
 | GPT 6.2 Astra model | Latest model for tough problems. | [Choose a model for Cowork](cowork-models#available-models) |
 | Planner Plugin for Copilot Cowork | The Planner Plugin connects Planner to Cowork. | [What is the Planner Plugin?](https://support.microsoft.com/planner/planner-plugin-overview) |
 | OneNote support | Read OneNote notebooks and, when editing is available, update pages with your approval. | [Work with OneNote notebooks](use-cowork#work-with-onenote-notebooks) |
-| Claude Fable 5.2 model | Fable 5.2 is available in the model selector for select customers, replacing Fable 5.1. Fable 5.2 requires data retention. | [Choose a model for Cowork](cowork-models#available-models) |
+| Claude Fable 5.2 model | Fable 5.2 is available in the model selector for select customers, replacing Fable 5.1. Fable 5.2 might require data retention. | [Choose a model for Cowork](cowork-models#available-models) |
 | Claude Opus 5.5 Fast option | Claude Opus 5.5 includes a **Fast** option for quicker responses. | [Choose a model for Cowork](cowork-models#available-models) |
 | GPT 5.5 and 5.6 Terra retired | GPT 5.5 and 5.6 Terra are no longer available in the model selector. GPT 6.1 Sol, hosted by Microsoft in Azure, replaces GPT 5.5. | [Choose a model for Cowork](cowork-models#available-models) |
 

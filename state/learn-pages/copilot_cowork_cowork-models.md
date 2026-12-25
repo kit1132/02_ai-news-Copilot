@@ -2,7 +2,7 @@
 title: Choose a model for Copilot Cowork | Microsoft Learn
 description: Pick the right model for your task in Microsoft Copilot Cowork.
 canonicalUrl: https://learn.microsoft.com/en-us/copilot/cowork/cowork-models
-updated_at: 2026-12-17T21:14:00.0000000Z
+updated_at: 2026-12-25T01:03:00.0000000Z
 platformId: b02bb786-f406-8de4-eb5a-bd3f839db04e
 ---
 
@@ -32,24 +32,27 @@ In some regions and for scheduled tasks, **Auto** uses the default model instead
 
 ## Available models
 
-Select your model from the **Model** dropdown menu in the conversation box. The options can include the following models and model modes.
+Select your model from the **Model** dropdown menu in the conversation box. The options can include the following models and model modes. If a newer model isn't available to you, the list shows the previous model from the same family.
 
 | Model | Description | Notes |
 | --- | --- | --- |
 | **Auto** | Best model for the task. | The default. Includes a **Fast** option for quicker responses. Cowork picks a model based on the type and complexity of your request, from the models enabled by your organization. Learn more in When to use Auto. |
 | **GPT 6.2 Sol** | Intelligent and efficient for hard work. | Hosted by Microsoft. Tenants that turn off OpenAI as a subprocessor can still use it. Includes a **Fast** option for quicker responses, which is provided by OpenAI as a subprocessor. More information: [OpenAI as a subprocessor in Microsoft Online Services](/en-us/microsoft-365/copilot/openai-subprocessor) |
 | **GPT 6.2 Astra** | Latest model for tough problems. | Provided by OpenAI as a subprocessor. More information: [OpenAI as a subprocessor in Microsoft Online Services](/en-us/microsoft-365/copilot/openai-subprocessor) |
+| **Claude Opus 5.6** | For complex, high stakes work. | Includes a **Fast** option for quicker responses. Might require data retention. Learn more in Data retention. Not hosted in the EU. Available in [Anthropic-supported regions](cowork-faq#does-cowork-connect-to-external-models-for-processing). More information: [Anthropic subprocessor](cowork-faq#does-cowork-connect-to-external-models-for-processing) |
 | **Claude Opus 5.5** | For complex, high stakes work. | Includes a **Fast** option for quicker responses. Available in [Anthropic-supported regions](cowork-faq#does-cowork-connect-to-external-models-for-processing). More information: [Anthropic subprocessor](cowork-faq#does-cowork-connect-to-external-models-for-processing) |
+| **Claude Sonnet 5.6** | Efficient for everyday tasks. | Use when you want a shorter response cycle for common tasks. Not hosted in the EU. Available in [Anthropic-supported regions](cowork-faq#does-cowork-connect-to-external-models-for-processing). More information: [Anthropic subprocessor](cowork-faq#does-cowork-connect-to-external-models-for-processing) |
 | **Claude Sonnet 5.5** | Efficient for everyday tasks. | Use when you want a shorter response cycle for common tasks. Available in [Anthropic-supported regions](cowork-faq#does-cowork-connect-to-external-models-for-processing). More information: [Anthropic subprocessor](cowork-faq#does-cowork-connect-to-external-models-for-processing) |
-| **Claude Fable 5.2** | Most advanced model for ambitious projects. | More information: [Anthropic subprocessor](cowork-faq#does-cowork-connect-to-external-models-for-processing). Learn about data retention in [Anthropic models in Microsoft Online Services](/en-us/microsoft-365/copilot/connect-to-ai-subprocessor) |
+| **Claude Fable 5.2** | Most advanced model for ambitious projects. | Includes a **Fast** option for quicker responses. Might require data retention. Learn more in Data retention. Not hosted in the EU. More information: [Anthropic subprocessor](cowork-faq#does-cowork-connect-to-external-models-for-processing) |
 | **Grok 4.7** | Strong on long documents, coding, and multi-step tasks. | Provided by xAI as an independent processor. More information: [Connect to SpaceXAI models (as an independent processor)](/en-us/microsoft-365/copilot/connect-to-ai-models) |
 | **Mistral Large 4** | Useful for straightforward requests. | This model is never included in **Auto**. It's provided by Mistral as an independent processor. More information: [Use the Mistral AI Large model in Microsoft Online Services (Copilot Cowork)](https://go.microsoft.com/fwlink/?LinkId=2393119) |
 
 Note
 
 - Model availability might vary based on tenant configuration. For users in the European Union (EU), Cowork processes prompts and responses within the [EU Data Boundary](/en-us/microsoft-365/enterprise/m365-dr-eu-data-boundary?view=o365-worldwide&amp;preserve-view=true) for models hosted by Microsoft, OpenAI, and Anthropic, unless your organization allows [flex routing](/en-us/microsoft-365/copilot/copilot-flex-routing) or selects **Models hosted within and outside the EU** for Claude models.
+- Some Claude models aren't hosted in the EU, and the table marks them. Cowork processes prompts and responses for these models outside the EU Data Boundary.
 - In Government Community Cloud (GCC), GPT 6.2 Sol is available and hosted in Azure Government. Anthropic models aren't available in GCC. Learn more in [Cowork capabilities in GCC](cowork-government#cowork-capabilities-in-gcc).
-- **For admins**: If you select **Models hosted within the EU** for Claude models, Cowork applies the setting only to users it serves from Europe. Of the Claude models, only Claude Opus 5.5 and Claude Sonnet 5.5 are available to those users, without the **Fast** option. Other users keep the Claude models that your organization makes available to them. To decide where to serve a user, Cowork uses the location set on the user's account, such as the country or region, or your organization's country or region if the account doesn't have one. Cowork doesn't use the user's physical location. Learn more in [Choose which Claude models are available (for eligible EU Data Boundary customers)](/en-us/microsoft-365/copilot/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers).
+- **For admins**: If you select **Models hosted within the EU** for Claude models, Cowork applies the setting only to users it serves from Europe. Those users can select only the Claude models that are hosted in the EU. Other users keep the Claude models that your organization makes available to them. To decide where to serve a user, Cowork uses the location set on the user's account, such as the country or region, or your organization's country or region if the account doesn't have one. Cowork doesn't use the user's physical location. Learn more in [Choose which Claude models are available (for eligible EU Data Boundary customers)](/en-us/microsoft-365/copilot/connect-to-ai-subprocessor#choose-which-claude-models-are-available-for-eligible-eu-data-boundary-customers).
 
 ## How model choice affects responses
 
@@ -79,6 +82,10 @@ If you change the reasoning effort level, it persists until you change it again.
 Model origin and involvement in the open source community can be important criteria for customers. Your choice of models in Copilot Cowork now includes open source and open weight models, with Mistral Large 4 being the first available. These models aren't part of the logic that powers **Auto** model selection, so the choice is always yours. As with any model, your choice affects response speed, response depth, and output style.
 
 ## Data retention
+
+Some Claude models might require data retention, and the models table marks them. When a model requires data retention, Anthropic retains your prompts and responses for that model. An admin must opt in before users can select the model, and Cowork shows a banner while the model is selected. Learn more in [Opt-in to allow use of Anthropic models with Data Retention](/en-us/microsoft-365/copilot/connect-to-ai-subprocessor#opt-in-to-allow-use-of-anthropic-models-with-data-retention).
+
+These models without data retention might not be available to all customers. If Cowork doesn't show the banner while the model is selected, the model doesn't require data retention for your organization.
 
 For worldwide Anthropic use, learn about data retention in [Anthropic models in Microsoft Online Services](/en-us/microsoft-365/copilot/connect-to-ai-subprocessor). This integration isn't available in government clouds.
 
