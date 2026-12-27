@@ -20,7 +20,14 @@
 - 変更内容: `https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor` を毎日確認（`updated_at` / `git_commit_id` の突合）で登録する。本文の控えと差分の取り方は「Copilot Studio ライセンス・課金」の備考（B-085）と同じにする
 - 根拠: Claude の利用条件（既定のオン・オフ、データ保持、EU のホスト先、社外利用の可否）は、このページにまとまって載る。12/23 23:40Z の改訂（`729bbd8c`）で Opus 5.6 と Fable に「内部利用だけ」の条件が書かれたが、週次突合の次回は 12/28 で、12/25 は定例外の突合で見つけた。控えが無いため、差分は Learn MCP の検索に残っていた旧版の断片で確かめた
 - 状態: 提案中
-- 初出: 2026-12-25 / 最終確認: 2026-12-27 / 回数: 3
+- 初出: 2026-12-25 / 最終確認: 2026-12-28 / 回数: 4
+
+### B-092: Defender の Copilot Studio 保護のページが未登録で、退役の期限を過ぎてから検知した
+- 対象: `.claude/rules/sites/daily-sources.md`「週次確認」（新しい節）
+- 変更内容: `https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection` と `https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/transition-agent-security-to-agent-365` を週1回確認（月曜・Learn 文書の週次突合と同じ日）で登録する。`updated_at` / `git_commit_id` を突き合わせ、本文の控えと差分の取り方は「Copilot Studio ライセンス・課金」の備考（B-085）と同じにする
+- 根拠: 従来の Defender の遮断設定が 12/23 に退役し、ルールを作り直さないと監査だけになるという告知が、このページの Important 欄にだけ載っていた。12/28 に `external-security-provider` のリンク先として初めて開き、期限の5日後に掲載した。Copilot Studio の What's New・Defender XDR の What's New・Message Center の RSS（直近500件）からは見つからず、ページは `ms.date` 7/1 のまま 12/20 13:35Z に改訂されていた
+- 状態: 提案中
+- 初出: 2026-12-28 / 最終確認: 2026-12-28 / 回数: 1
 
 ## 既知の取得障害
 
